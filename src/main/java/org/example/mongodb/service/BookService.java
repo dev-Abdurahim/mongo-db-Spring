@@ -31,6 +31,15 @@ public class BookService {
     public void deleteBook(String id){
         bookRepository.deleteById(id);
     }
+    public List<Book> findByAuthor(String author){
+        return bookRepository.findByAuthor(author);
+    }
+    public List<Book> MaxByPrice(double minPrice){
+        return bookRepository.findExpensiveBooks(minPrice);
+    }
+    public List<Book> searchTitle(String search){
+        return bookRepository.searchByTitle(search);
+    }
 
 
 

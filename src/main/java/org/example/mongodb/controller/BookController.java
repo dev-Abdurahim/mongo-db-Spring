@@ -47,5 +47,20 @@ public class BookController {
         return ResponseEntity.noContent().build();
     }
 
+    @GetMapping("/author/{author}")
+    public List<Book> byAuthor(@PathVariable String author){
+        return service.findByAuthor(author);
+    }
+
+    @GetMapping("/price/{price}")
+    public List<Book> byBigPrice(@PathVariable double price){
+        return service.MaxByPrice(price);
+    }
+
+    @GetMapping("/search/{search}")
+    public List<Book> searchByTitle(@PathVariable String search){
+        return service.searchTitle(search);
+    }
+
 
 }

@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.repository.query.FluentQuery;
 import org.springframework.stereotype.Repository;
 
@@ -15,5 +16,11 @@ import java.util.function.Function;
 
 @Repository
 public interface BookRepository extends MongoRepository<Book,String> {
+    List<Book> findByAuthor(String author);
 
+    @Query("{'price':  {$gt: ?0}}")
+    List<Book> findExpensiveBooks(double minPrice);
+
+    @Query("{'title' : {$regex:  ?0, $options: 'i'} }")
+    List<Book> searchByTitle(String keyword);
 }
